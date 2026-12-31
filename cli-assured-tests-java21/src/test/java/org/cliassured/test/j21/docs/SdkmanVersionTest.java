@@ -37,8 +37,9 @@ public class SdkmanVersionTest {
                     .log()
                     .hasLinesContaining(
                             "SDKMAN!",
-                            "script:",
                             "native:")
+                    // SDKMAN! 5.24 prints "core:" where older versions printed "script:"
+                    .hasLinesMatching("(?:script|core):")
             .execute()
             .assertSuccess();
         // end::version[]
