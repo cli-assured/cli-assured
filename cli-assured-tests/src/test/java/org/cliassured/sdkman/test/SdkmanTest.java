@@ -38,7 +38,9 @@ public class SdkmanTest {
                 .then()
                 .stdout()
                 // .log()
-                .hasLinesContaining("SDKMAN!", "script:", "native:")
+                .hasLinesContaining("SDKMAN!", "native:")
+                // SDKMAN! 5.24 prints "core:" where older versions printed "script:"
+                .hasLinesMatching("(?:script|core):")
                 .execute()
                 .assertSuccess();
 
