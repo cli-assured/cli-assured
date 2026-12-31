@@ -31,6 +31,14 @@ jobs:
           distribution: 'temurin'
           cache: maven
 
+      - name: Cache ~/.m2/wrapper/dists
+        uses: actions/cache@v6
+        with:
+            path: ~/.m2/wrapper/dists
+            key: ${{ runner.os }}-maven-wrapper-${{ hashFiles('.mvn/wrapper/maven-wrapper.properties') }}
+            restore-keys: |
+                ${{ runner.os }}-maven-wrapper-
+
       - name: mvn install -DskipTests -e -B -ntp
         shell: bash
         run: ./mvnw install -DskipTests -e -B -ntp
